@@ -9,7 +9,7 @@ mdm9607 login:
 ```
 
 ### nmap
-I think, I've killed it… 🤓
+I think, I've killed it… 🤓 (by connecting to TCP port 5555!)
 
 ```
 [11582.800000] usb 1-1: USB disconnect, device number 2
@@ -17,6 +17,8 @@ I think, I've killed it… 🤓
 [11582.830000] sd 0:0:0:0: [sda] Synchronizing SCSI cache
 [11582.840000] sd 0:0:0:0: [sda]  Result: hostbyte=0x01 driverbyte=0x00
 ```
+
+Works fine after a reboot…
 
 ```
 Discovered open port 22/tcp on 192.168.225.1
