@@ -991,3 +991,47 @@ JRDRESOURCE_version:HH40_JRDRESOURCE_ER_03_8203a84
 WEBUI_version:HH40_WEBUI_ER_02.00_02_8203a84
 KERNEL_version:HH40_KERNEL_ER_02.00_02_8203a84
 ```
+
+### /jrd-resource/resource/jrdcfg/usb_config.ini
+```ini
+;Usb config file
+
+[UsbConfInfo]
+FactoryMode=0
+;F000:service switch,F017:bus switch,025E:FW auto switch
+ReleaseInitPid=F000
+FactoryInitPid=197
+MacSwitchPid=191
+WinSwitchPid=195
+LinuxSwitchPid=195
+SupportSD=1
+RemoveMSAfterSwitch=0
+
+[UsbStringInfo]
+Manufacturer=Alcatel
+ProductString=Mobilebroadband
+SerialString=1234567890ABCDE
+;MSVendorString max 8 Byte
+MSVendorString=ONETOUCH
+;MSProductString max 16 Byte
+MSProductString=MobileBroadBand
+;MSREV max 4 Byte
+MSREV=2.31
+```
+
+### /tmp/tmp_netstat
+```
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 0.0.0.0:2601            0.0.0.0:*               LISTEN      2665/zebra
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN      1840/webs
+tcp        0      0 0.0.0.0:53              0.0.0.0:*               LISTEN      2295/dnsmasq
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      1546/dropbear
+tcp        0      0 0.0.0.0:7547            0.0.0.0:*               LISTEN      3399/easycwmpd
+tcp        0      0 192.168.225.111:55574   192.168.225.1:2016      ESTABLISHED 1840/webs
+tcp        0      0 192.168.225.111:55575   192.168.225.1:2016      ESTABLISHED 1836/core_app
+tcp        0      0 :::2601                 :::*                    LISTEN      2665/zebra
+tcp        0      0 :::53                   :::*                    LISTEN      2295/dnsmasq
+tcp        0      0 :::22                   :::*                    LISTEN      1546/dropbear
+tcp        0      0 :::23                   :::*                    LISTEN      1652/telnetd
+```
