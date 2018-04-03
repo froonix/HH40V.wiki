@@ -878,3 +878,12 @@ else
 ifconfig $eth|grep -v 'bytes'|grep $rtx_type|awk -v word=$usage_form '{for(i=1;i<=NF;i++){if(match($i,word))print $i}}' |awk -v xx=$usage_form -F ':' '{print $2}'
 fi
 ```
+
+### /etc/config/ubootenv
+```ini
+config ubootenv
+        option dev '/dev/mtd1'
+        option offset '0x00000000'
+        option envsize '0x00010000'
+        option secsize '0x00010000
+```
