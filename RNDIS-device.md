@@ -17,3 +17,12 @@ I think, I've killed it… 🤓
 [11582.830000] sd 0:0:0:0: [sda] Synchronizing SCSI cache
 [11582.840000] sd 0:0:0:0: [sda]  Result: hostbyte=0x01 driverbyte=0x00
 ```
+
+```
+Discovered open port 22/tcp on 192.168.225.1
+Discovered open port 80/tcp on 192.168.225.1
+Discovered open port 8888/tcp on 192.168.225.1
+Discovered open port 53/tcp on 192.168.225.1
+Discovered open port 23/tcp on 192.168.225.1
+Discovered open port 5555/tcp on 192.168.225.1
+```
