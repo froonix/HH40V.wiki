@@ -1035,3 +1035,163 @@ tcp        0      0 :::53                   :::*                    LISTEN      
 tcp        0      0 :::22                   :::*                    LISTEN      1546/dropbear
 tcp        0      0 :::23                   :::*                    LISTEN      1652/telnetd
 ```
+
+### /jrd-resource/resource/jrdcfg/custom_info.xml
+```xml
+
+<custom_info version="1.0">
+   <connection>
+      <!-- AutoConnect: 
+              0 - Manual
+              1 - Auto
+      -->
+      <AutoConnect_value>1</AutoConnect_value>
+      <!-- Roaming: 
+              0 - roaming+national
+              1 - roaming+international
+      -->
+			<Roaming_value>0</Roaming_value>
+	</connection>
+	<wifi>
+		<psw_gen>
+			<security_mode>
+				<!-- security mode:
+					0 - SEC_DISABLED
+					1 - SEC_STATIC_WEP
+					2 - SEC_WPA_PSK 
+					3 - SEC_WPA2_PSK
+					4 - SEC_MIXED_WPA_PSK 
+				-->
+				<security_mode_value>4</security_mode_value>
+			</security_mode>
+			<sec_sub_mode>
+				<!-- security sub mode:
+        if securtiy_mode is SEC_STATIC_WEP then
+        	0 - OPEN_SYSTEM
+					1 - SHARED_KEY
+					
+				if securtiy_mode is SEC_WPA_PSK/SEC_WPA2_PSK/SEC_MIXED_WPA_PSK then
+        	0 - WPA_TKIP
+					1 - WPA_CCMP
+					2 - WPA_AUTO					
+				-->
+				<sec_sub_mode_value>2</sec_sub_mode_value>
+			</sec_sub_mode>
+			<psw_gen_type>
+				<!-- password generate type:
+					0 - no password
+					1 - fixed pwd: the value is psw_fixed_pwd
+					2 - based MAC addr, for example: the MAC address is "XX:XA:BC:DE:FG:HI"(A~I is in the range 0~F) a=(A^I)%10, b=(B^I)%10 ...... h=(H^I)%10
+					    then the password is "abcdefgh"(a~h is in the range 0~9). if securtiy_mode is SEC_STATIC_WEP then the password is "defgh" 5 number
+					3 - based IMEI last 8 number, if securtiy_mode is SEC_STATIC_WEP then based IMEI last 5 number
+					4 - based MAC addr last 8 char, if securtiy_mode is SEC_STATIC_WEP then based MAC addr last 5 char
+					5 - fixed_pwd_YYYY: sub_fixed_pwd is the following segment psw_sub_fixed_pwd_value, YYYY is last 4 digits of IMEI
+				-->
+				<psw_gen_type_value>3</psw_gen_type_value>
+				<!-- len(psw_fixed_pwd)=8 -->
+				<psw_fixed_pwd_value>1234567890</psw_fixed_pwd_value>
+			</psw_gen_type>
+		</psw_gen>
+	</wifi>
+	<login>
+		<!-- Login username, len(username) < 32
+		-->
+		<username_value>admin</username_value>
+		<!-- Login Password, len(passwd)< 32
+		-->
+		<passwd_value>admin</passwd_value>
+		<!-- Language,len(lang)< 32
+		-->
+		<lang_value>en</lang_value>
+	</login>
+	<ssid>
+			<ssid_gen_type>
+				<!-- password generate type:
+					1 - NO:     SSID = cust_model_name
+					2 - MAC_L4: SSID = cust_model_name + mac_l4
+					3 - MAC_L6: SSID = cust_model_name + mac_l6
+					4 - MAC_F4: SSID = cust_model_name + mac_f4
+					5 - IMEI_L4:SSID = cust_model_name + imei_l4
+					6 - IMEI_F4:SSID = cust_model_name + imei_f4
+					7 - VAR_MAC_L4:SSID = cust_model_name + variant + - + mac_l4
+					8 - Guest SSID: Main SSID + "-guest"
+					9 - IMEI_L2:SSID = cust_model_name + imei_l2
+				-->
+				<ssid_gen_type_value>7</ssid_gen_type_value>
+				<cust_model_name_value>MW40</cust_model_name_value>
+				<!-- ssid mode generate type:
+				    1 - 2.4GHz only
+					2 - 5GHz only
+					3 - 2.4GHz and 5GHz
+				-->
+				<ssid_gen_mode>1</ssid_gen_mode>
+			</ssid_gen_type>
+	</ssid>
+	<device_info>
+		<dev_name_value>MW40</dev_name_value>
+	</device_info>
+	<SIMLOCK>
+    <Code>
+      <PN></PN>
+      <PU></PU>
+      <PP></PP>
+      <PC></PC>
+      <PF></PF>
+    </Code>
+    <Action>
+      <PN>0</PN>
+      <PU>0</PU>
+      <PP>0</PP>
+      <PC>0</PC>
+      <PF>0</PF>
+    </Action>
+  </SIMLOCK>
+</custom_info>
+```
+
+### /jrd-resource/resource/jrdcfg/config.xml
+```xml
+
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--File Name:config.xml -->
+<CONTENT version="5.0" date="2016-12-21">
+	  <!-- 0: auto generate config.xml, 1: manual generate config.xml -->
+	  <Generate_Type>0</Generate_Type>
+	  <Base_Info>
+	  	<Project_Code>HH40</Project_Code>
+	  	<Project_Name>HH40</Project_Name>
+	  	<Customer_Code>ER</Customer_Code>
+	  	<Customer_Name>A1</Customer_Name>
+	  	<!--Baseline QCA4531 -->
+	  	<Major_Version>02</Major_Version>
+	  	<!--Baseline QCA4531 patch SBA numbers -->
+	  	<Minor_Version>00</Minor_Version>
+	  	<Release_Index>23</Release_Index>
+	  	<Fota_Sub_Version>00</Fota_Sub_Version>
+	  </Base_Info>
+	  <Requirement_Rev>01</Requirement_Rev>
+    <Variant_Code>V</Variant_Code>
+    <CURef>HH40V-2XA1ATX</CURef>
+    <Hardware>
+ 		   <PCB_Ver>V2.0</PCB_Ver>
+ 		   <RF_Device_Code>00</RF_Device_Code>
+ 		   <!-- RAM type 1: 0 - SDRAM, 1 DDR; RAM size 2-3: 0 32Mb 1 64Mb ...;  -->
+ 		   <RAM_Code>000</RAM_Code>
+ 		   <!-- Flash type 1: 0 - NOR, 1 NAND, 2 One-NAND, 3 eMMC_NAND; Vendor Code 2-3: 00 Tishiba, 01 Samsung, 02 Micron, 03 Hynix, 04 Nomonyx; Flash Size 4-5: 00 16Mb, 01 32Mb ...; Page Size 6-7: 00 512B, 01 1K ...-->
+ 		   <Flash_Code>1020803</Flash_Code>
+    </Hardware>
+    <Software>
+    	<External_Ver>HH40_ER_02.00_23</External_Ver>
+    	<Baseline_Independency>
+          <PARTITION>HH40_PARTT_ER_02_8203a84</PARTITION>
+          <JRDRESOURCE>HH40_JRDRESOURCE_ER_03_8203a84</JRDRESOURCE>
+        </Baseline_Independency>
+        <Baseline_Dependency>
+          <UBOOT>HH40_UBOOT_ER_02.00_03_2347910</UBOOT>
+          <SYSTEM>HH40_SYSTEM_ER_02.00_03_f90b5a9</SYSTEM>
+          <KERNEL>HH40_KERNEL_ER_02.00_02_8203a84</KERNEL>
+	      <JRDRESOURCE>HH40_JRDRESOURCE_ER_03_8203a84</JRDRESOURCE>
+        </Baseline_Dependency>
+    </Software>
+</CONTENT>
+```
