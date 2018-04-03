@@ -828,3 +828,53 @@ else
   echo "usage: usb_switch_to.sh pc or ipq"
 fi
 ```
+
+### /bin/get_usage.sh
+```sh
+#!/bin/sh
+
+# -*- coding: utf-8 -*-
+# @Date    : 2017-01-17 16:10:48
+# @Author  : subin.liu
+# @Version : 01-17
+#get the eth usage 
+
+eth=$1 
+rtx_type=$2
+usage_form=$3
+#form_table=("byte" "packet" "error" "discarded")
+#form_word=("bytes" "packets" "errors" "dropped")
+
+#for(( i=0;i<${#form_table[@]};i++)) 
+#do
+#    	if [ "$3" == "${form_table[i]}" ];then
+#    		usage_form=${form_word[i]}
+#	fi	 
+#done
+
+#echo $usage_form
+
+if [ -z $eth ] || [ -z $rtx_type ] || [ -z $usage_form ];then
+    echo "failed,please input three valid word"
+    echo "arg1 valid word: eth0 eth1 ath0 ath1"
+    echo "arg2 valid word: RX  TX"
+    echo "arg3 valid word: bytes packets errors dropped"			
+    exit 1
+fi
+
+eth_status=`ifconfig|grep $eth |wc -l`
+#echo $eth_status
+
+
+if [ "$eth_status" != "1" ];then
+    echo "failed,$eth now not up"
+    exit 1
+fi
+
+
+if [ "$usage_form" == "bytes" ];then
+ifconfig $eth | grep -e 'RX bytes'|awk '{print $2}'|awk -F':' '{print $2}'
+else
+ifconfig $eth|grep -v 'bytes'|grep $rtx_type|awk -v word=$usage_form '{for(i=1;i<=NF;i++){if(match($i,word))print $i}}' |awk -v xx=$usage_form -F ':' '{print $2}'
+fi
+```
