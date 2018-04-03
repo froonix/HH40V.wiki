@@ -395,3 +395,14 @@ major minor  #blocks  name
   31        7      14976 mtdblock7
    8        0      61440 sda
 ```
+
+### /etc/easycwmp/.backup.xml
+```xml
+<backup_file>  <cwmp>   <acs_url>https://lte.cpe-mgmt.at:7024/cwmpWeb/CPEMgt</acs_url>
+  <event>    <event_number>0</event_number>
+</event>
+  <event>    <event_number>1</event_number>
+</event>
+</cwmp>
+</backup_file>
+```
