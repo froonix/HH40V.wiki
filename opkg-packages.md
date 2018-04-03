@@ -1,3 +1,13 @@
+### /etc/opkg.conf
+```
+src/gz premium_beeliner_router http://downloads.openwrt.org/attitude_adjustment/12.09-rc1/ar71xx/generic/packages
+dest root /
+dest ram /tmp
+lists_dir ext /var/opkg-lists
+option overlay_root /overlay
+```
+
+### opkg list-installed
 ```
 6relayd - 2013-10-21.1-2013-10-21.1
 base-files - 117-unknown
