@@ -774,3 +774,8 @@ config notifications
 	list active 'InternetGatewayDevice.DeviceInfo.ProvisioningCode'
 	list active 'InternetGatewayDevice.ManagementServer.ConnectionRequestURL'
 ```
+
+### /.ssh/known_hosts
+```
+192.168.225.1 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDjq/BKiviJPGIzYB1BKKInOEBzeVLgLszjBVvVDXGZQvMVRk2tQyDUQO6mF7QnNNhk2USkD/IYT5rMgt6sg+1XtXk2sUGLuclCe70Ndyc5qPU8EOTPKpR0UugMHRy9mBlwEXGQUZNFyzDxff5ocIVTsIK2tBiZkSV5hAmfi/JJ1AJI56T+NDngj3y/dajWZd6voVv0ZeC6cpqubF8EAw9GMHoaoiBRGIMEkjiK9uCWdffbr7wjWDYAQM3xtO43xUp6by12VOLlwMcEy8OBiRdxjdcBhxgM59RSov1sWSeYGF//FScKZt/j+0eV+zQukAXWL7d1ts94mj/uJNzl27Yb
+```
