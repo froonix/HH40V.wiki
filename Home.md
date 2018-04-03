@@ -686,3 +686,91 @@ fi
 
 exit 0
 ```
+
+### /etc/config/easycwmp
+```ini
+
+config local
+	option interface 'usb0'
+	option port '7547'
+	option ubus_socket '/var/run/ubus.sock'
+	option date_format '%FT%T%z'
+	option logging_level '4'
+	option path '/kmhldonck'
+
+config acs
+	option periodic_enable '1'
+	option http100continue_disable '1'
+	option url 'https://lte.cpe-mgmt.at:7024/cwmpWeb/CPEMgt'
+	option username 'AlcatelHH40'
+	option password 'CENSORED-BY-KILLERBEES19'
+	option periodic_interval '86400'
+
+config device
+	option manufacturer 'TCT Mobile Limited'
+	option oui '002623'
+	option product_class 'HUB40'
+	option hardware_version 'example_hw_version'
+	option software_version 'example_sw_version'
+	option imsi ' '
+	option nw_reg_state 'Unknown'
+
+config scripts
+	list location '/lib/functions/network.sh'
+	list location '/usr/share/easycwmp/functions/common'
+	list location '/usr/share/easycwmp/functions/device_info'
+	list location '/usr/share/easycwmp/functions/lan_device'
+	list location '/usr/share/easycwmp/functions/management_server'
+	list location '/usr/share/easycwmp/functions/wan_device'
+	list location '/usr/share/easycwmp/functions/time_info'
+	list location '/usr/share/easycwmp/functions/device_hosts'
+	list location '/usr/share/easycwmp/functions/ping_diagnostics'
+	list location '/usr/share/easycwmp/functions/host_configManage'
+	list location '/usr/share/easycwmp/functions/eth_InterfaceConfig'
+	list location '/usr/share/easycwmp/functions/radio_info'
+	list function 'device_info'
+	list function 'lan_device'
+	list function 'management_server'
+	list function 'wan_device'
+	list function 'time_info'
+	list function 'ping_diagnostics'
+
+config device_routing
+	option DefaultConnectionService 'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1.'
+
+config user_interface
+
+config ping_diagnostics
+	option DiagnosticsState 'None'
+	option Interface 'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1'
+	option Host 'www.baidu.com'
+	option NumberOfRepetitions '20'
+	option Timeout '60000'
+	option DataBlockSize '56'
+	option DSCP '0'
+
+config UdpEchoConfig
+	option Enable '0'
+	option Interface 'usb0'
+	option UDPPort '9000'
+	option EchoPlusEnabled '0'
+	option EchoPlusSupported '1'
+
+config DownloadDiagnostics
+	option DiagnosticsState 'None'
+	option Interface 'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1'
+	option DSCP '0'
+	option EthernetPriority '0'
+
+config UploadDiagnostics
+	option DiagnosticsState 'None'
+	option Interface 'InternetGatewayDevice.WANDevice.1.WANConnectionDevice.1.WANIPConnection.1'
+	option DSCP '0'
+	option EthernetPriority '0'
+	option TestFileLength '1024'
+
+config notifications
+	list active 'InternetGatewayDevice.DeviceInfo.SoftwareVersion'
+	list active 'InternetGatewayDevice.DeviceInfo.ProvisioningCode'
+	list active 'InternetGatewayDevice.ManagementServer.ConnectionRequestURL'
+```
