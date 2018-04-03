@@ -931,3 +931,51 @@ config switch_vlan
         option vlan '1'
         option ports '0 1 2 3 4'
 ```
+
+### /cache/fota/_fota.log (IMEI included in TCL server request…)
+```
+2018/04/03 01:43:30 [INFO]    ############################################################
+2018/04/03 01:43:30 [INFO]    OTU DLL Version 1.2.7, Build Id=2015032714, Protocol Id=20140122.
+2018/04/03 01:43:30 [DEBUG]   GisusDllImpl::SWVersionRequest(model=FIRMWARE, com_ref=HH40V-2XA1ATX, upgrade_mode=2, client_type='1006')
+2018/04/03 01:43:30 [DEBUG]   AMConnection::Execute: Connection #75cb4530: Request Execution Starting ... 
+2018/04/03 01:43:30 [DEBUG]   AMConnection::Execute: Connection #75cb4530: We have to connect first to g2master-sa-east.tctmobile.com ... 
+2018/04/03 01:43:30 [DEBUG]   AMConnection::TickConnect: Connection #75cb4530: Connection request to 'g2master-sa-east.tctmobile.com' done. Now waiting network feedback ... 
+2018/04/03 01:43:30 [DEBUG]   AMConnection::Execute: Connection #75cb4530: Successfully connected to g2master-sa-east.tctmobile.com!
+2018/04/03 01:43:30 [DEBUG]   AMConnection::Execute: Connection #75cb4530: Connected to g2master-sa-east.tctmobile.com! Now try to send request ... 
+2018/04/03 01:43:30 [DEBUG]   AMConnection::Execute: Connection #75cb4530: . Now sending request 5 ... 
+2018/04/03 01:43:30 [DEBUG]   AMConnection::TickVersionReq: Connection #75cb4530: now to contrubute to http msg !
+2018/04/03 01:43:30 [DEBUG]   AMConnection::TickVersionReq: Connection #para=/check.php?id=CENSORED-BY-KILLERBEES19&curef=HH40V-2XA1ATX&fv=020023&type=FIRMWARE&mode=2&cltp=1006&cktd=0!
+2018/04/03 01:43:30 [DEBUG]   AMConnection::TickVersionReq: Connection #75cb4530: Changed sub state from 0 to 1.
+2018/04/03 01:43:30 [DEBUG]   GisusNetImpl::send_msg: #75cb4530:the msg after dump is: 
+GET /check.php?id=CENSORED-BY-KILLERBEES19&curef=HH40V-2XA1ATX&fv=020023&type=FIRMWARE&mode=2&cltp=1006&cktd=0 HTTP/1.1
+User-Agent: GOTU Client v1.2.7 Mifi_FOTA
+Date: 2018/04/03 01:43:30 GMT+2
+Cache-ontrol: no-cache
+Accept: */*
+HOST: g2master-sa-east.tctmobile.com
+Connection: close
+
+2018/04/03 01:43:30 [DEBUG]   AMConnection::TickVersionReq: Connection #75cb4530: Changed sub state from 1 to 2.
+2018/04/03 01:43:30 [DEBUG]   AMConnection::TickVersionReq: Connection #75cb4530: VersionReq ('CENSORED-BY-KILLERBEES19','FIRMWARE','HH40V-2XA1ATX','020023','2', '1006') request sent.
+2018/04/03 01:43:31 [ERROR]   GisusNetImpl::get_msg: #75cb4530: Failed to analyze message content with error code 12000 at location 8.
+2018/04/03 01:43:31 [INFO]    AMConnection::TickVersionReq: Connection #75cb4530: Upgrade for current software is not available.
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Disconnect: Connection #75cb4530 Disconnecting.
+2018/04/03 01:43:31 [INFO]    Shutting down O.T.U. Library ...
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Shutdown: Connection #758b4530 received shutdown request.
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Disconnect: Connection #758b4530 Disconnecting.
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Execute: Connection #758b4530 Terminated.
+2018/04/03 01:43:31 [INFO]    O.T.U. Library: Succeeded to join AMreport!
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Shutdown: Connection #75cb4530 received shutdown request.
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Disconnect: Connection #75cb4530 Disconnecting.
+2018/04/03 01:43:31 [DEBUG]   AMConnection::Execute: Connection #75cb4530 Terminated.
+2018/04/03 01:43:31 [INFO]    O.T.U. Library: Succeeded to join AM!
+2018/04/03 01:43:31 [DEBUG]   MultiDownloader::Shutdown: Thread shutdown has been requested.
+2018/04/03 01:43:31 [DEBUG]   MultiDownloader:StopThreads #76537530: Starting.
+2018/04/03 01:43:31 [DEBUG]   MultiDownloader:StopThreads #76537530: Finished.
+2018/04/03 01:43:31 [DEBUG]   MultiDownloader:Execute #76537530: Processing loop has terminated.
+2018/04/03 01:43:31 [INFO]    O.T.U. Library: Succeeded to join MD!
+2018/04/03 01:43:31 [DEBUG]   ReqExecutor::Execute: Thread #75eb4530 thread has been terminated.
+2018/04/03 01:43:31 [INFO]    O.T.U. Library: Succeeded to join ReqExecutor!
+2018/04/03 01:43:31 [INFO]    O.T.U. Library: Great! No timer exists in scheduler after shut down all threads.
+2018/04/03 01:43:31 [INFO]    O.T.U. Library has been shutdown!
+```
