@@ -479,3 +479,155 @@ config switch_port
 	option port		5
 	option led		2
 ```
+
+### /etc/hotplug.d/button/50-wps
+```sh
+#
+# Copyright (c) 2014, The Linux Foundation. All rights reserved.
+#
+#  Permission to use, copy, modify, and/or distribute this software for any
+#  purpose with or without fee is hereby granted, provided that the above
+#  copyright notice and this permission notice appear in all copies.
+#
+#  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+#  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+#  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+#  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+#  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+#  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+
+if [ "$ACTION" = "pressed" -a "$BUTTON" = "wps" ]; then
+	[ -r /var/run/wifi-wps-enhc-extn.conf ] && exit 0
+	echo "" > /dev/console
+	echo "WPS PUSH BUTTON EVENT DETECTED" > /dev/console
+	for dir in /var/run/hostapd-*; do
+                [ -d "$dir" ] || continue
+                for vap_dir in $dir/ath* $dir/wlan*; do
+                        [ -r "$vap_dir" ] || continue
+                        backhaul=`iwpriv "${vap_dir#"$dir/"}"   get_backhaul |   cut -d':' -f2`
+                        if [ $backhaul -eq 1 ];then
+                                echo "wps_pbc" > /dev/console
+                                echo "wps_pbc $SEEN" > /var/run/sonwps.pipe &
+                                continue
+                        fi
+                        nopbn=`iwpriv "${vap_dir#"$dir/"}"   get_nopbn  |   cut -d':' -f2`
+                        if [ $nopbn != 1 ]; then
+                                hostapd_cli -i "${vap_dir#"$dir/"}" -p "$dir" wps_pbc
+                        fi
+                done
+        done
+fi
+```
+
+### /etc/hotplug.d/button/51-wps-reset
+```sh
+#
+#
+# Copyright (c) 2014, The Linux Foundation. All rights reserved.
+#
+#  Permission to use, copy, modify, and/or distribute this software for any
+#  purpose with or without fee is hereby granted, provided that the above
+#  copyright notice and this permission notice appear in all copies.
+#
+#  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+#  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+#  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+#  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+#  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+#  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+
+if [ "$ACTION" = "released" -a "$BUTTON" = "wps" ]; then
+	default_hold=3
+	if [ -f /var/run/plchost.pid ]
+	then
+		default_hold=12
+	fi
+	if [ "$SEEN" -gt $default_hold ]; then
+		echo "" > /dev/console
+		echo "RESET TO FACTORY SETTING EVENT DETECTED" > /dev/console
+		echo "PLEASE WAIT WHILE REBOOTING THE DEVICE..." > /dev/console
+		rm -rf /overlay/*
+		reboot
+	fi
+fi
+```
+
+### /etc/hotplug.d/button/52-wps-supplicant
+```sh
+#
+# Copyright (c) 2014, The Linux Foundation. All rights reserved.
+#
+#  Permission to use, copy, modify, and/or distribute this software for any
+#  purpose with or without fee is hereby granted, provided that the above
+#  copyright notice and this permission notice appear in all copies.
+#
+#  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+#  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+#  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+#  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+#  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+#  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+#  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+#
+
+local pid
+if [ "$ACTION" = "pressed" -a "$BUTTON" = "wps" ]; then
+	[ -r /var/run/wifi-wps-enhc-extn.conf ] && exit 0
+	for dir in /var/run/wpa_supplicant-*; do
+		[ -d "$dir" ] || continue
+		pid=/var/run/wps-hotplug-${dir#"/var/run/wpa_supplicant-"}.pid
+		wpa_cli -p "$dir" wps_pbc
+		[ -f $pid ] || {
+			wpa_cli -p"$dir" -a/lib/wifi/wps-supplicant-update-uci -P$pid -B
+		}
+	done
+fi
+```
+
+### /etc/hotplug.d/button/54-wps-extender
+```sh
+#
+# Copyright (c) 2015, The Linux Foundation. All rights reserved.
+#
+# Permission to use, copy, modify, and/or distribute this software for any
+# purpose with or without fee is hereby granted, provided that the above
+# copyright notice and this permission notice appear in all copies.
+#
+# THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+# WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+# MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+# ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+# WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+# ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+# OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+#
+
+if [ "$ACTION" = "pressed" -a "$BUTTON" = "wps" ]; then
+	local num
+
+	[ -r /var/run/wifi-wps-enhc-extn.conf ] || exit 0
+	echo "" > /dev/console
+	echo "WPS PUSH BUTTON EVENT DETECTED" > /dev/console
+
+	num=`grep -w "RADIO" /var/run/wifi-wps-enhc-extn.conf | wc -l`
+
+	if [ -r /var/run/wifi-wps-enhc-extn.pid ]; then
+		kill "$(cat "/var/run/wifi-wps-enhc-extn.pid")"
+		sleep 1
+	fi
+
+	if [ -r /var/run/wifi-wps-enhc-extn.pid ]; then
+		rm -f /var/run/wifi-wps-enhc-extn.pid
+		exit 0
+	fi
+
+	echo "START APP TO HANDLE WPS PUSH BUTTON EVENT" > /dev/console
+	/usr/sbin/wps_enhc -b /var/run/wifi-wps-enhc-extn.pid -n $num \
+				-d 128 -l /var/run/wifi-wps-enhc-extn.log
+fi
+```
