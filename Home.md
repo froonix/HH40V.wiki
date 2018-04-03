@@ -979,3 +979,15 @@ Connection: close
 2018/04/03 01:43:31 [INFO]    O.T.U. Library: Great! No timer exists in scheduler after shut down all threads.
 2018/04/03 01:43:31 [INFO]    O.T.U. Library has been shutdown!
 ```
+
+### /jrd-resource/resource/jrdcfg/jrd_version
+```
+INNER_version:HH40_ER_02.00_23
+EXTERNAL_version:HH40_ER_02.00_23
+PARTITION_version:HH40_PARTT_ER_02_8203a84
+UBOOT_version:HH40_UBOOT_ER_02.00_03_2347910
+SYSTEM_version:HH40_SYSTEM_ER_02.00_03_f90b5a9
+JRDRESOURCE_version:HH40_JRDRESOURCE_ER_03_8203a84
+WEBUI_version:HH40_WEBUI_ER_02.00_02_8203a84
+KERNEL_version:HH40_KERNEL_ER_02.00_02_8203a84
+```
