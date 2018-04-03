@@ -1195,3 +1195,9 @@ tcp        0      0 :::23                   :::*                    LISTEN      
     </Software>
 </CONTENT>
 ```
+
+### /sys/devices/platform
+```
+ag71xx-mdio.0     ag71xx.0          alarmtimer        ath79-spi         ehci-platform.0   leds-gpio         serial8250        uevent
+ag71xx-mdio.1     ag71xx.1          ar724x-pci.0      ath79-wdt         gpio-keys-polled  qca953x_wmac      serial8250.0
+```
