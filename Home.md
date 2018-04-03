@@ -887,3 +887,47 @@ config ubootenv
         option envsize '0x00010000'
         option secsize '0x00010000
 ```
+
+### /etc/config/network
+```ini
+config interface 'loopback'
+        option ifname 'lo'
+        option proto 'static'
+        option ipaddr '127.0.0.1'
+        option netmask '255.0.0.0'
+
+config interface 'lan'
+        option ifname 'eth1'
+        option type 'bridge'
+        option proto 'static'
+        option ipaddr '192.168.1.1'
+        option netmask '255.255.255.0'
+
+config interface 'wan'
+        option ifname 'usb0'
+        option proto 'static'
+        option ipaddr '192.168.225.111'
+        option netmask '255.255.255.0'
+        option gateway '192.168.225.1'
+        option dns '192.168.225.1'
+
+config interface 'wan6'
+        option ifname '@wan'
+        option proto 'dhcpv6'
+
+config interface 'wan2'
+        option ifname 'eth0'
+        option proto 'dhcp'
+        option auto_wanlan '1'
+        option auto_wl_time '10000'
+
+config switch
+        option name 'eth1'
+        option reset '1'
+        option enable_vlan '1'
+
+config switch_vlan
+        option device 'eth1'
+        option vlan '1'
+        option ports '0 1 2 3 4'
+```
