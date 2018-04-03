@@ -7,3 +7,13 @@ msm 201711011656 mdm9607
 
 mdm9607 login: 
 ```
+
+### nmap
+I think, I've killed it… 🤓
+
+```
+[11582.800000] usb 1-1: USB disconnect, device number 2
+[11582.800000] rndis_host 1-1:1.0: usb0: unregister 'rndis_host' usb-ehci-platform.0-1, RNDIS device
+[11582.830000] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[11582.840000] sd 0:0:0:0: [sda]  Result: hostbyte=0x01 driverbyte=0x00
+```
