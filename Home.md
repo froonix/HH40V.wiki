@@ -779,3 +779,52 @@ config notifications
 ```
 192.168.225.1 ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDjq/BKiviJPGIzYB1BKKInOEBzeVLgLszjBVvVDXGZQvMVRk2tQyDUQO6mF7QnNNhk2USkD/IYT5rMgt6sg+1XtXk2sUGLuclCe70Ndyc5qPU8EOTPKpR0UugMHRy9mBlwEXGQUZNFyzDxff5ocIVTsIK2tBiZkSV5hAmfi/JJ1AJI56T+NDngj3y/dajWZd6voVv0ZeC6cpqubF8EAw9GMHoaoiBRGIMEkjiK9uCWdffbr7wjWDYAQM3xtO43xUp6by12VOLlwMcEy8OBiRdxjdcBhxgM59RSov1sWSeYGF//FScKZt/j+0eV+zQukAXWL7d1ts94mj/uJNzl27Yb
 ```
+
+### /bin/usb_switch_to
+```ash
+#! /bin/ash
+GPIODIR="/sys/class/gpio"
+#SWTICH_PORT=5
+HOST_PWR_PORT=1
+#MODEM_PWR_PORT=58
+
+set -o errexit
+
+set_gpio()
+{
+  gpio="gpio$1"
+  echo "set gpio = ${gpio}"
+  if [ ! -d ${GPIODIR}/${gpio} ];then
+    echo $1 > ${GPIODIR}/export
+    if [ ! -d ${GPIODIR}/${gpio}/ ];then
+      echo "failed to get gpio"
+    exit 0
+    fi
+  fi
+
+  value=$(cat ${GPIODIR}/${gpio}/value)
+  if [ "$value" != "$2" ];then
+    direction=$(cat ${GPIODIR}/${gpio}/direction)
+    if [ "$direction" != "out" ];then
+      echo out > "${GPIODIR}/${gpio}/direction"
+    fi
+    echo $2 > "${GPIODIR}/${gpio}/value"
+  fi
+}
+
+TARGET=$(echo $1|tr [a-z] [A-Z])
+
+if [ "$TARGET" = "PC" ];then
+  #set_gpio $SWTICH_PORT 0
+  set_gpio $HOST_PWR_PORT 1
+  #set_gpio $MODEM_PWR_PORT 1
+  echo "swtich to pc"
+elif [ "$TARGET" = "IPQ" ];then
+  #set_gpio $SWTICH_PORT 1
+  set_gpio $HOST_PWR_PORT 0
+  #set_gpio $MODEM_PWR_PORT 1
+  echo "swtich to ipq"
+else
+  echo "usage: usb_switch_to.sh pc or ipq"
+fi
+```
