@@ -32,6 +32,366 @@ DISTRIB_DESCRIPTION="QSDK Premium Beeliner Router QCA9558.LN"
 
 ### /etc/fw_env.config
 ```
-/dev/mtd1 0x00000000 0x00010000 0x00010000 
+/dev/mtd1 0x00000000 0x00010000 0x00010000
+```
 
+### /proc/version
+```
+Linux version 3.3.8 (yanping.an@TctSwd) (gcc version 4.6.3 20120201 (prerelease) (Linaro GCC 4.6-2012.02) ) #1 Wed Nov 1 21:38:55 CST 2017
+```
+
+### /proc/cpuinfo
+```
+system type             : Qualcomm Atheros QCA9531 rev 2
+machine                 : Qualcomm Atheros AP147 reference board
+processor               : 0
+cpu model               : MIPS 24Kc V7.4
+BogoMIPS                : 432.53
+wait instruction        : yes
+microsecond timers      : yes
+tlb_entries             : 16
+extra interrupt vector  : yes
+hardware watchpoint     : yes, count: 4, address/irw mask: [0x0000, 0x0348, 0x0458, 0x0ce8]
+ASEs implemented        : mips16
+shadow register sets    : 1
+kscratch registers      : 0
+core                    : 0
+VCED exceptions         : not available
+VCEI exceptions         : not available
+```
+
+### /proc/meminfo
+```
+MemTotal:         126308 kB
+MemFree:            7384 kB
+Buffers:            4908 kB
+Cached:            72568 kB
+SwapCached:            0 kB
+Active:            66220 kB
+Inactive:          15948 kB
+Active(anon):      36772 kB
+Inactive(anon):        4 kB
+Active(file):      29448 kB
+Inactive(file):    15944 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:                 0 kB
+Writeback:             0 kB
+AnonPages:          4712 kB
+Mapped:             5676 kB
+Shmem:             32084 kB
+Slab:              23392 kB
+SReclaimable:       9244 kB
+SUnreclaim:        14148 kB
+KernelStack:         688 kB
+PageTables:          480 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:       63152 kB
+Committed_AS:      77516 kB
+VmallocTotal:    1048372 kB
+VmallocUsed:        1320 kB
+VmallocChunk:    1030204 kB
+```
+
+### /proc/cmdline
+```
+ board=AP147 console=ttyS0,115200 mtdparts=spi0.0:256k(u-boot),64k(u-boot-env),1024k(oem),13504k(rootfs),1472k(kernel),64k(art),14976k@0x150000(firmware) rootfstype=squashfs,jffs2 noinitrd crashkernel=10M@20M oops=panic
+```
+
+### /proc/consoles
+```
+ttyS0                -W- (EC   a)    4:64
+```
+
+### /proc/devices
+```
+Character devices:
+  1 mem
+  4 ttyS
+  5 /dev/tty
+  5 /dev/console
+  5 /dev/ptmx
+ 10 misc
+ 13 input
+ 90 mtd
+108 ppp
+128 ptm
+136 pts
+180 usb
+189 usb_device
+252 sfe_ipv6
+253 sfe_ipv4
+254 ttyATH
+
+Block devices:
+259 blkext
+  8 sd
+ 31 mtdblock
+ 65 sd
+ 66 sd
+ 67 sd
+ 68 sd
+ 69 sd
+ 70 sd
+ 71 sd
+128 sd
+129 sd
+130 sd
+131 sd
+132 sd
+133 sd
+134 sd
+135 sd
+```
+
+### /proc/diskstats
+```
+  31       0 mtdblock0 0 0 0 0 0 0 0 0 0 0 0
+  31       1 mtdblock1 0 0 0 0 0 0 0 0 0 0 0
+  31       2 mtdblock2 0 0 0 0 0 0 0 0 0 0 0
+  31       3 mtdblock3 194 10284 20956 19580 0 0 0 0 0 16810 19580
+  31       4 mtdblock4 1 3 32 0 0 0 0 0 0 0 0
+  31       5 mtdblock5 0 0 0 0 0 0 0 0 0 0 0
+  31       6 mtdblock6 7 18 200 70 0 0 0 0 0 60 70
+  31       7 mtdblock7 0 0 0 0 0 0 0 0 0 0 0
+   8       0 sda 12 56 308 100 1714 0 6916 3490 0 3560 3570
+```
+
+### /proc/iomem
+```
+00000000-07ffffff : System RAM
+  00060000-002ad37f : Kernel code
+  002ad380-0034db7f : Kernel data
+10000000-11ffffff : mem_base
+  10000000-11ffffff : PCI memory space
+14000000-14000fff : cfg_base
+  14000000-14000fff : cfg_base
+18020000-180200ff : serial8250.0
+  18020000-1802001f : serial
+180c0000-180c0fff : crp_base
+  180c0000-180c0fff : crp_base
+180f0000-180f00ff : ctrl_base
+  180f0000-180f00ff : ctrl_base
+18100000-1811ffff : qca953x_wmac
+19000000-190001ff : mac_base
+  19000000-190001ff : mdio_base
+1a000000-1a0001ff : mac_base
+  1a000000-1a0001ff : mdio_base
+1b000000-1b0001ff : ehci-platform.0
+  1b000000-1b0001ff : ehci_hcd
+1f000000-1fffffff : ath79-spi
+```
+
+### /proc/modules
+```
+fast_classifier 43797 0 - Live 0x85550000 (O)
+smart_antenna 32414 0 - Live 0x860c8000 (PO)
+ath_pktlog 15232 0 - Live 0x854f4000 (PO)
+qca_da 161982 0 - Live 0x86340000 (O)
+ath_dev 283270 1 qca_da, Live 0x86380000 (PO)
+hst_tx99 7812 2 qca_da,ath_dev, Live 0x86efe000 (PO)
+ath_rate_atheros 46918 2 qca_da,ath_dev, Live 0x861b0000 (PO)
+ath_hal 717516 4 qca_da,ath_dev,hst_tx99,ath_rate_atheros, Live 0x86100000 (PO)
+umac 1304692 6 smart_antenna,ath_pktlog,qca_da,ath_dev,ath_rate_atheros,ath_hal, Live 0x86200000 (O)
+ath_spectral 29095 2 qca_da,ath_dev, Live 0x86f30000 (PO)
+ath_dfs 56738 1 qca_da, Live 0x86f20000 (PO)
+qdf 20954 9 ath_pktlog,qca_da,ath_dev,hst_tx99,ath_rate_atheros,ath_hal,umac,ath_spectral,ath_dfs, Live 0x86f08000 (O)
+asf 6968 7 ath_pktlog,qca_da,ath_dev,ath_hal,umac,ath_spectral,ath_dfs, Live 0x86eae000 (PO)
+mem_manager 5740 1 umac, Live 0x86efc000 (PO)
+fuse 53661 0 - Live 0x86ee0000
+rndis_host 4745 0 - Live 0x86ebc000
+cdc_ether 3212 1 rndis_host, Live 0x86ea3000
+usb_storage 34504 1 - Live 0x86eb0000
+usbnet 13058 2 rndis_host,cdc_ether, Live 0x86ea4000
+ath79_wdt 3392 1 - Live 0x86e9a000
+ledtrig_netdev 3328 0 - Live 0x86e8d000
+ip6t_REJECT 2400 0 - Live 0x86e6c000
+ip6t_LOG 6224 0 - Live 0x86e8e000
+ip6t_rt 1536 0 - Live 0x86e8c000
+ip6t_hbh 1264 0 - Live 0x86e8a000
+ip6t_mh 704 0 - Live 0x86e63000
+ip6t_ipv6header 992 0 - Live 0x86e80000
+ip6t_frag 864 0 - Live 0x86e83000
+ip6t_eui64 704 0 - Live 0x86e73000
+ip6t_ah 800 0 - Live 0x86e7c000
+ip6table_raw 576 0 - Live 0x86e77000
+ip6_queue 4064 0 - Live 0x86e79000
+ip6table_mangle 944 0 - Live 0x86e71000
+ip6table_filter 608 0 - Live 0x86e65000
+ip6_tables 9612 9 ip6t_LOG,ip6t_rt,ip6t_hbh,ip6t_ipv6header,ip6t_frag,ip6t_ah,ip6table_raw,ip6table_mangle,ip6table_filter, Live 0x86e74000
+nf_conntrack_ipv6 3920 0 - Live 0x86e6e000
+nf_defrag_ipv6 4993 1 nf_conntrack_ipv6, Live 0x86e52000
+ebt_ip6 1536 0 - Live 0x86e57000
+ebt_snat 832 0 - Live 0x86e5f000
+ebt_dnat 784 0 - Live 0x86e62000
+ebt_arpreply 1024 0 - Live 0x86e60000
+ebt_ip 1248 0 - Live 0x86e5e000
+ebt_arp 1568 0 - Live 0x86e5b000
+ebt_redirect 848 0 - Live 0x86e59000
+ebt_mark 672 0 - Live 0x86e56000
+ebt_vlan 912 0 - Live 0x86e2b000
+ebt_stp 1824 0 - Live 0x86e4b000
+ebt_pkttype 528 0 - Live 0x86e50000
+ebt_mark_m 592 0 - Live 0x86e4e000
+ebt_limit 896 0 - Live 0x86da0000
+ebt_among 2032 0 - Live 0x86e4a000
+ebt_802_3 672 0 - Live 0x86e47000
+ebtable_nat 912 0 - Live 0x86e43000
+ebtable_filter 912 0 - Live 0x86e23000
+ebtable_broute 736 0 - Live 0x86e25000
+ebtables 14213 3 ebtable_nat,ebtable_filter,ebtable_broute, Live 0x86e2c000
+nf_nat_rtsp 3344 0 - Live 0x86dfe000 (O)
+nf_conntrack_rtsp 4378 1 nf_nat_rtsp, Live 0x86df0000 (O)
+xt_u32 960 0 - Live 0x86db6000
+nf_nat_tftp 480 0 - Live 0x86dfa000
+nf_conntrack_tftp 2432 1 nf_nat_tftp, Live 0x86da9000
+nf_nat_snmp_basic 7024 0 - Live 0x86df8000
+nf_conntrack_snmp 736 1 nf_nat_snmp_basic, Live 0x86de3000
+nf_nat_sip 5200 0 - Live 0x86e0a000
+nf_conntrack_sip 16237 1 nf_nat_sip, Live 0x86dec000
+nf_nat_pptp 1376 0 - Live 0x86e0f000
+nf_conntrack_pptp 3216 1 nf_nat_pptp, Live 0x86de9000
+nf_nat_h323 4576 0 - Live 0x86db2000
+nf_conntrack_h323 33647 1 nf_nat_h323, Live 0x86e00000
+nf_nat_proto_gre 912 1 nf_nat_pptp, Live 0x86da3000
+nf_conntrack_proto_gre 2629 1 nf_conntrack_pptp, Live 0x86dbf000
+nf_nat_amanda 688 0 - Live 0x86db9000
+nf_conntrack_amanda 1648 1 nf_nat_amanda, Live 0x86dbb000
+nf_conntrack_broadcast 829 1 nf_conntrack_snmp, Live 0x86d8b000
+nf_nat_irc 864 0 - Live 0x86db5000
+nf_conntrack_irc 2560 1 nf_nat_irc, Live 0x86d9f000
+nf_nat_ftp 1072 0 - Live 0x86daf000
+nf_conntrack_ftp 4560 1 nf_nat_ftp, Live 0x86db0000
+xt_HL 1296 0 - Live 0x86daa000
+xt_hl 784 0 - Live 0x86da8000
+xt_ecn 1248 0 - Live 0x86da5000
+ipt_ECN 1344 0 - Live 0x86d9d000
+xt_CLASSIFY 576 0 - Live 0x86d9c000
+xt_time 1552 0 - Live 0x86d9a000
+xt_tcpmss 976 0 - Live 0x86d95000
+xt_statistic 768 0 - Live 0x86d88000
+xt_mark 672 26 - Live 0x86d99000
+xt_length 688 5 - Live 0x86d97000
+xt_DSCP 1456 0 - Live 0x86d82000
+xt_dscp 992 0 - Live 0x86d91000
+xt_string 752 0 - Live 0x86d7c000
+xt_layer7 9236 0 - Live 0x86d8c000
+xt_quota 752 0 - Live 0x86d7f000
+xt_pkttype 608 0 - Live 0x86d4b000
+xt_physdev 1328 0 - Live 0x86d7b000
+xt_owner 672 0 - Live 0x872ff000
+ipt_REDIRECT 656 0 - Live 0x86d6d000
+ipt_NETMAP 672 0 - Live 0x86d62000
+ipt_MASQUERADE 1072 1 - Live 0x86d6a000
+iptable_nat 2309 1 - Live 0x86d69000
+nf_nat 10583 13 nf_nat_rtsp,nf_nat_tftp,nf_nat_sip,nf_nat_pptp,nf_nat_h323,nf_nat_proto_gre,nf_nat_amanda,nf_nat_irc,nf_nat_ftp,ipt_REDIRECT,ipt_NETMAP,ipt_MASQUERADE,iptable_nat, Live 0x86d70000
+xt_recent 5840 0 - Live 0x86d66000
+xt_helper 864 0 - Live 0x86d3f000
+xt_connmark 1184 2 - Live 0x86d5c000
+xt_connbytes 1520 0 - Live 0x86d5b000
+xt_conntrack 2160 3 - Live 0x86d4c000
+xt_CT 1408 0 - Live 0x87330000
+xt_NOTRACK 544 0 - Live 0x86d4f000
+iptable_raw 640 1 - Live 0x8733f000
+xt_state 688 0 - Live 0x86d49000
+nf_conntrack_ipv4 3972 8 iptable_nat,nf_nat, Live 0x873d2000
+nf_defrag_ipv4 790 1 nf_conntrack_ipv4, Live 0x86d3e000
+nf_conntrack 43586 34 fast_classifier,nf_conntrack_ipv6,nf_nat_rtsp,nf_conntrack_rtsp,nf_nat_tftp,nf_conntrack_tftp,nf_nat_snmp_basic,nf_conntrack_snmp,nf_nat_sip,nf_conntrack_sip,nf_nat_pptp,nf_conntrack_pptp,nf_nat_h323,nf_conntrack_h323,nf_conntrack_proto_gre,nf_nat_amanda,nf_conntrack_amanda,nf_conntrack_broadcast,nf_nat_irc,nf_conntrack_irc,nf_nat_ftp,nf_conntrack_ftp,xt_layer7,ipt_MASQUERADE,iptable_nat,nf_nat,xt_helper,xt_connmark,xt_connbytes,xt_conntrack,xt_CT,xt_NOTRACK,xt_state,nf_conntrack_ipv4, Live 0x86d50000
+ehci_hcd 34320 0 - Live 0x86d40000
+sd_mod 22400 1 - Live 0x86cf0000
+ipt_REJECT 1888 2 - Live 0x8731c000
+xt_TCPMSS 2640 2 - Live 0x86cde000
+ipt_LOG 6304 0 - Live 0x87146000
+xt_comment 480 0 - Live 0x873cf000
+xt_multiport 1200 6 - Live 0x8718d000
+xt_mac 608 0 - Live 0x86ce2000
+xt_limit 1008 1 - Live 0x86d17000
+iptable_mangle 928 1 - Live 0x8715a000
+iptable_filter 672 1 - Live 0x8732b000
+ip_tables 9149 4 iptable_nat,iptable_raw,iptable_mangle,iptable_filter, Live 0x86d34000
+xt_tcpudp 1712 18 - Live 0x8737e000
+x_tables 10997 72 ip6t_REJECT,ip6t_LOG,ip6t_rt,ip6t_hbh,ip6t_mh,ip6t_ipv6header,ip6t_frag,ip6t_eui64,ip6t_ah,ip6table_raw,ip6table_mangle,ip6table_filter,ip6_tables,ebt_ip6,ebt_snat,ebt_dnat,ebt_arpreply,ebt_ip,ebt_arp,ebt_redirect,ebt_mark,ebt_vlan,ebt_stp,ebt_pkttype,ebt_mark_m,ebt_limit,ebt_among,ebt_802_3,ebtables,xt_u32,xt_HL,xt_hl,xt_ecn,ipt_ECN,xt_CLASSIFY,xt_time,xt_tcpmss,xt_statistic,xt_mark,xt_length,xt_DSCP,xt_dscp,xt_string,xt_layer7,xt_quota,xt_pkttype,xt_physdev,xt_owner,ipt_REDIRECT,ipt_NETMAP,ipt_MASQUERADE,iptable_nat,xt_recent,xt_helper,xt_connmark,xt_connbytes,xt_conntrack,xt_CT,xt_NOTRACK,iptable_raw,xt_state,ipt_REJECT,xt_TCPMSS,ipt_LOG,xt_comment,xt_multiport,xt_mac,xt_limit,iptable_mangle,iptable_filter,ip_tables,xt_tcpudp, Live 0x86d38000
+msdos 5696 0 - Live 0x873c2000
+bonding 75207 0 - Live 0x86d20000
+ifb 2576 0 - Live 0x87337000
+pppoe 7712 0 - Live 0x872ea000
+pppox 1370 1 pppoe, Live 0x86cef000
+ppp_async 6064 0 - Live 0x8718e000
+ppp_generic 19474 3 pppoe,pppox,ppp_async, Live 0x86d18000
+slhc 4571 1 ppp_generic, Live 0x8731a000
+vfat 7936 1 - Live 0x872e2000
+fat 43550 2 msdos,vfat, Live 0x87320000
+ntfs 90236 0 - Live 0x86d00000
+ext4 246302 0 - Live 0x87340000
+jbd2 41445 1 ext4, Live 0x872f0000
+mbcache 4013 1 ext4, Live 0x87127000
+button_hotplug 2768 0 - Live 0x873fe000 (O)
+nls_iso8859_1 2880 1 - Live 0x871a8000
+nls_cp437 4416 1 - Live 0x873c4000
+usbcore 105442 6 rndis_host,cdc_ether,usb_storage,usbnet,ehci_hcd, Live 0x87300000
+usb_common 562 1 usbcore, Live 0x873ca000
+scsi_mod 76115 2 usb_storage,sd_mod, Live 0x873e0000
+nls_base 5038 6 vfat,fat,ntfs,nls_iso8859_1,nls_cp437,usbcore, Live 0x86ce8000
+ts_fsm 2640 0 - Live 0x873b9000
+ts_bm 1408 0 - Live 0x871d8000
+ts_kmp 1344 5 - Live 0x86cdd000
+crc16 1015 1 ext4, Live 0x86ceb000
+crc_ccitt 1019 1 ppp_async, Live 0x86ced000
+ipv6 232257 66 fast_classifier,ip6t_REJECT,ip6_queue,ip6table_mangle,nf_conntrack_ipv6,nf_defrag_ipv6, Live 0x87380000
+qca_ssdk 902235 0 - Live 0x86c00000 (O)
+shortcut_fe_ipv6 51689 1 fast_classifier, Live 0x872d0000 (O)
+shortcut_fe 50505 1 fast_classifier, Live 0x872c0000 (O)
+ledtrig_timer 1152 0 - Live 0x87107000
+ledtrig_default_on 496 0 - Live 0x87141000
+leds_gpio 2800 0 - Live 0x8716c000
+gpio_button_hotplug 3456 0 - Live 0x870f6000 (O)
+```
+
+### /proc/mounts
+```
+rootfs / rootfs rw 0 0
+/dev/root /rom squashfs ro,relatime 0 0
+proc /proc proc rw,noatime 0 0
+sysfs /sys sysfs rw,noatime 0 0
+tmpfs /tmp tmpfs rw,nosuid,nodev,noatime,size=63156k 0 0
+tmpfs /dev tmpfs rw,noatime,size=512k,mode=755 0 0
+devpts /dev/pts devpts rw,noatime,mode=600 0 0
+/dev/mtdblock4 /overlay jffs2 rw,noatime 0 0
+overlayfs:/overlay / overlayfs rw,noatime,lowerdir=/,upperdir=/overlay 0 0
+debugfs /sys/kernel/debug debugfs rw,relatime 0 0
+/dev/sda /cache vfat rw,sync,relatime,fmask=0022,dmask=0022,codepage=cp437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+none /proc/bus/usb usbfs rw,relatime 0 0
+/dev/mtdblock2 /oem jffs2 rw,noatime 0 0
+```
+
+### /proc/mtd
+```
+dev:    size   erasesize  name
+mtd0: 00040000 00010000 "u-boot"
+mtd1: 00010000 00010000 "u-boot-env"
+mtd2: 00100000 00010000 "oem"
+mtd3: 00d30000 00010000 "rootfs"
+mtd4: 002f0000 00010000 "rootfs_data"
+mtd5: 00170000 00010000 "kernel"
+mtd6: 00010000 00010000 "art"
+mtd7: 00ea0000 00010000 "firmware"
+```
+
+### /proc/partitions
+```
+major minor  #blocks  name
+
+  31        0        256 mtdblock0
+  31        1         64 mtdblock1
+  31        2       1024 mtdblock2
+  31        3      13504 mtdblock3
+  31        4       3008 mtdblock4
+  31        5       1472 mtdblock5
+  31        6         64 mtdblock6
+  31        7      14976 mtdblock7
+   8        0      61440 sda
 ```
