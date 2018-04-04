@@ -28,7 +28,7 @@ Discovered open port 5555/tcp on 192.168.225.1 (!!!)
 ```
 
 ### […]
-```sh
+```
 # df -h
 Filesystem                Size      Used Available Use% Mounted on
 ubi0:rootfs              39.8M     27.0M     12.8M  68% /
@@ -42,6 +42,9 @@ ubi0:usrfs                9.6M     24.0K      9.6M   0% /data
 /dev/ubi3_0               4.3M    264.0K      3.7M   6% /cache
 /dev/ubi4_0              62.8M      2.6M     56.9M   4% /forloop
 /dev/loop0               59.7M     38.0K     59.7M   0% /extern
+```
+
+```
 root@mdm9607:~# cat /proc/cpuinfo 
 processor       : 0
 model name      : ARMv7 Processor rev 5 (v7l)
