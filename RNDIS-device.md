@@ -1,12 +1,8 @@
 Connected via `192.168.225.1` (usb0)
 
-### Telnet ###
-```
-msm 201711011656 mdm9607
-
-
-mdm9607 login: 
-```
+### SSH / Telnet ###
+* Username: **root**
+* Password: **oelinux123**
 
 ### nmap
 I think, I've killed it… 🤓 (by connecting to TCP port 5555!)
