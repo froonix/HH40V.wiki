@@ -4,6 +4,8 @@ Connected via `192.168.225.1` (usb0)
 * Username: **root**
 * Password: **oelinux123**
 
+Found at `/rom/sbin/module_execute`
+
 ### nmap
 I think, I've killed it… 🤓 (by connecting to TCP port 5555!)
 
