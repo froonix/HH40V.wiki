@@ -19,10 +19,10 @@ I think, I've killed it… 🤓 (by connecting to TCP port 5555!)
 Works fine after a reboot…
 
 ```
-Discovered open port 22/tcp on 192.168.225.1
-Discovered open port 80/tcp on 192.168.225.1
-Discovered open port 8888/tcp on 192.168.225.1
-Discovered open port 53/tcp on 192.168.225.1
-Discovered open port 23/tcp on 192.168.225.1
-Discovered open port 5555/tcp on 192.168.225.1
+Discovered open port   22/tcp on 192.168.225.1 (SSH)
+Discovered open port   80/tcp on 192.168.225.1 (?)
+Discovered open port 8888/tcp on 192.168.225.1 (Netconsole RX)
+Discovered open port   53/tcp on 192.168.225.1 (DNS)
+Discovered open port   23/tcp on 192.168.225.1 (Telnet)
+Discovered open port 5555/tcp on 192.168.225.1 (!!!)
 ```
