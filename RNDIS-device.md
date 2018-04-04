@@ -1249,3 +1249,49 @@ root@mdm9607:~# dmesg
 [ 2381.951915] ffs_epfile_open(): ep() is already opened.
 [ 2381.959160] ffs_epfile_open(): ep(ep2) is already opened.
 ```
+
+```
+root@mdm9607:~# ifconfig
+bridge0   Link encap:Ethernet  HWaddr 1A:27:66:D7:A7:A8  
+          inet addr:192.168.225.1  Bcast:192.168.225.255  Mask:255.255.255.0
+          inet6 addr: fe80::1827:66ff:fed4:a4a5/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:75396 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:138637 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:4266873 (4.0 MiB)  TX bytes:186485273 (177.8 MiB)
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:14 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:14 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:813 (813.0 B)  TX bytes:813 (813.0 B)
+
+rmnet0    Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  
+          UP RUNNING  MTU:2000  Metric:1
+          RX packets:230 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:290 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:24380 (23.8 KiB)  TX bytes:23848 (23.2 KiB)
+
+rmnet_data0 Link encap:UNSPEC  HWaddr 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  
+          inet addr:10.73.167.160  Mask:255.255.255.192
+          inet6 addr: fe80::9050:e963:f877:d177/64 Scope:Link
+          UP RUNNING  MTU:1500  Metric:1
+          RX packets:230 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:290 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:22425 (21.8 KiB)  TX bytes:23848 (23.2 KiB)
+
+rndis0    Link encap:Ethernet  HWaddr 72:45:2E:3E:D1:75  
+          inet addr:169.254.3.1  Bcast:169.254.3.255  Mask:255.255.255.0
+          inet6 addr: fe80::7045:2eff:fe3e:d175/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:75406 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:138658 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:4270228 (4.0 MiB)  TX bytes:194530283 (185.5 MiB)
+```
