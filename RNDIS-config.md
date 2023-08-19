@@ -1,3 +1,5 @@
+Reference: [root@mdm9607](https://github.com/froonix/HH40V/wiki/RNDIS-device)
+
 ## Profiles
 Profile files: `/jrd-resource/resource/profile/create/profileXX` where **XX** is `{02..16}`
 
