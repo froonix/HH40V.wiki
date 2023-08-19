@@ -23,3 +23,210 @@ Stored at: `/jrd-resource/resource/sqlite3/user_info.db3` (table **jrd_profile_c
 
 * `items` = `DefaultProfileFilename`
 * `value` = `profileXX`
+
+## Predefined profiles
+https://en.wikipedia.org/wiki/Public_land_mobile_network#PLMN_code
+
+- `jrd-resource/resource/profile/match/<PLMN>`
+- `jrd-resource/resource/profile/cust/<PLMN>`
+
+### Example profiles
+#### /jrd-resource/resource/profile/cust/23201
+```text
+name:A1
+apn:a1.net
+protocol:3
+dial:*99#
+user:ppp@a1plus.at
+psw:ppp
+```
+
+#### /jrd-resource/resource/profile/cust/23201_A1
+```text
+name:A1
+apn:a1.net
+protocol:3
+dial:*99#
+user:ppp@a1plus.at
+psw:ppp
+```
+
+#### /jrd-resource/resource/profile/cust/23203
+```text
+name:T-mobile internet
+apn:gprsinternet
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23205
+```text
+name:drei.at
+apn:drei.at
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207
+```text
+name:tele.ring web
+apn:web
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207718
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207760
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207761
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207762
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207763
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207764
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207765
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207766
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207767
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207768
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207769
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207799
+```text
+name:0677 web
+apn:webaut
+protocol:1
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23207_1
+```text
+name:HoT Internet
+apn:webaut
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23210
+```text
+name:drei.at
+apn:drei.at
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23211
+```text
+name:bob
+apn:bob.at
+protocol:3
+dial:*99#
+user:data@bob.at
+psw:ppp
+```
+
+#### /jrd-resource/resource/profile/cust/23211_bob
+```text
+name:bob
+apn:bob.at
+protocol:3
+dial:*99#
+user:data@bob.at
+psw:ppp
+```
+
+#### /jrd-resource/resource/profile/cust/23212
+```text
+name:Internet
+apn:webapn.at
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23212_Ge org:)
+```text
+name:Internet
+apn:webapn.at
+protocol:0
+dial:*99#
+```
+
+#### /jrd-resource/resource/profile/cust/23212_yesss!
+```text
+name:Internet
+apn:webapn.at
+protocol:0
+dial:*99#
+```
