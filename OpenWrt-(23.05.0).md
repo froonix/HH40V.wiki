@@ -32,6 +32,7 @@ config zone
         option mtu_fix          1
 ```
 
+<!--
 ## /etc/config/system
 ```ini
 config led
@@ -43,3 +44,4 @@ config led
         list mode 'rx'
         list mode 'tx'
 ```
+-->
