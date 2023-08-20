@@ -31,3 +31,15 @@ config zone
         option masq             1
         option mtu_fix          1
 ```
+
+## /etc/config/system
+```ini
+config led
+        option sysfs 'blue:wifi'
+        option trigger 'netdev'
+        option dev 'phy0-ap0'
+        option name 'WLAN'
+        list mode 'link'
+        list mode 'rx'
+        list mode 'tx'
+```
