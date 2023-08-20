@@ -1,5 +1,24 @@
 Reference: [root@mdm9607](https://github.com/froonix/HH40V/wiki/RNDIS-device)
 
+## Misc options
+### Auto connect
+```bash
+echo "select * from Connection where items = 'ConnMode';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+```
+```
+ConnMode|0
+```
+
+```bash
+echo "update Connection set value = 1 where items = 'ConnMode';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+echo "select * from Connection where items = 'ConnMode';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+```
+```
+ConnMode|1
+```
+
+(And reboot the device!)
+
 ## Profiles
 Profile files: `/jrd-resource/resource/profile/create/profileXX` where **XX** is `{02..16}`
 
