@@ -9,14 +9,16 @@ config interface 'wwan'
         option proto 'static'
         option ipaddr '192.168.225.111'
         option netmask '255.255.255.0'
-#       option gateway '192.168.225.1'
-#       option dns '192.168.225.1'
+        option gateway '192.168.225.1'
+        option dns '192.168.225.1'
 
-#config interface 'wwan6'
-#       option device 'usb0'
-#       option proto 'dhcpv6'
-#       option reqaddress 'try'
-#       option reqprefix 'no'
+config interface 'wwan6'
+        option device 'usb0'
+        option proto 'dhcpv6'
+        option reqprefix 'no'
+        option reqaddress 'try'
+        option sourcefilter '0'
+        option delegate '0'
 ```
 
 ## /etc/config/firewall
@@ -41,6 +43,21 @@ config rule
         option dest '*'
         list dest_ip '192.168.225.1'
         option target 'REJECT'
+```
+
+## /etc/config/dhcp
+```ini
+config dhcp 'lan'
+        option interface 'lan'
+        option start '100'
+        option limit '150'
+        option leasetime '12h'
+        option dhcpv4 'server'
+        option dhcpv6 'server'
+        option ra 'server'
+        list ra_flags 'managed-config'
+        list ra_flags 'other-config'
+        option ra_default '1'
 ```
 
 ## LTE modem security
