@@ -52,6 +52,9 @@ update-rc.d -v firewall defaults
 /etc/init.d/firewall start
 ```
 
+### Change root password
+[?]
+
 ## Misc options
 ### Auto connect
 ```bash
