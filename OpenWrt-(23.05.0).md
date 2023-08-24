@@ -18,7 +18,7 @@ config led
         list mode 'tx'
         list mode 'rx'
 
-config led 'led_wan_data'
+config led
         option name 'WAN'
         option sysfs 'green:wan'
         option trigger 'netdev'
@@ -27,7 +27,7 @@ config led 'led_wan_data'
         list mode 'tx'
         list mode 'rx'
 
-config led 'led_lan_data'
+config led
         option name 'LAN'
         option sysfs 'green:lan'
         option trigger 'netdev'
