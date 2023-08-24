@@ -1,6 +1,57 @@
 * Reference: [root@mdm9607](https://github.com/froonix/HH40V/wiki/RNDIS-device)
 * Security: [Modem is insecure](https://github.com/froonix/HH40V/wiki/OpenWrt-(23.05.0)#lte-modem-security)
 
+## Device options
+## sshd: IPv4 only
+Uncomment line in file `/etc/ssh/sshd_config`
+
+```
+ListenAddress 0.0.0.0
+```
+
+And restart SSH daemon: `/etc/init.d/sshd restart`
+
+Do not close the SSH connection before testing a new connection!
+
+## telnetd: IPv4 only
+[?]
+
+## Disable dnsmasq
+[?]
+
+## Firewall: Block IPv6 access to modem
+```bash
+vi /etc/init.d/firewall
+```
+```bash
+#!/bin/sh
+set -e
+
+case "$1" in
+    start)
+        ip6tables -I INPUT -i rmnet_data0 -j DROP
+        ;;
+    stop)
+        ip6tables -D INPUT -i rmnet_data0 -j DROP
+        ;;
+    restart)
+        $0 stop
+        $0 start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop}"
+        exit 1
+        ;;
+esac
+
+exit 0
+```
+```bash
+chmod +x /etc/init.d/firewall
+update-rc.d -v firewall defaults
+/etc/init.d/firewall start
+```
+
 ## Misc options
 ### Auto connect
 ```bash
