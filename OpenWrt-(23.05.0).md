@@ -30,6 +30,15 @@ config zone
         option forward          REJECT
         option masq             1
         option mtu_fix          1
+
+config rule
+        option name 'mdm9607'
+        option direction 'out'
+        option device 'usb0'
+        option src '*'
+        option dest '*'
+        list dest_ip '192.168.225.1'
+        option target 'REJECT'
 ```
 
 ## LTE modem security
