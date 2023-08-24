@@ -2,6 +2,62 @@
 * https://aboehler.at/doku/doku.php/projects:hh40v
 * https://github.com/froonix/HH40V/wiki/RNDIS-config
 
+## /etc/config/system
+```ini
+config led
+        option name 'Power'
+        option sysfs 'orange:lan'
+        option trigger 'heartbeat'
+
+config led
+        option name 'LTE'
+        option sysfs 'orange:wan'
+        option trigger 'netdev'
+        option dev 'usb0'
+        list mode 'link'
+        list mode 'tx'
+        list mode 'rx'
+
+config led 'led_wan_data'
+        option name 'WAN'
+        option sysfs 'green:wan'
+        option trigger 'netdev'
+        option dev 'eth0'
+        list mode 'link'
+        list mode 'tx'
+        list mode 'rx'
+
+config led 'led_lan_data'
+        option name 'LAN'
+        option sysfs 'green:lan'
+        option trigger 'netdev'
+        option dev 'eth1'
+        list mode 'link'
+        list mode 'tx'
+        list mode 'rx'
+
+config led
+        option sysfs 'blue:wifi'
+        option trigger 'netdev'
+        option name 'WLAN'
+        option dev 'phy0-ap0'
+        list mode 'link'
+        list mode 'tx'
+        list mode 'rx'
+
+config led
+        option sysfs 'ath9k-phy0'
+        option trigger 'none'
+        option default '1'
+
+config led
+        option trigger 'timer'
+        option mode 'link'
+        option default '1'
+        option delayon '500'
+        option delayoff '500'
+```
+
 ## /etc/config/network
 ```ini
 config interface 'wwan'
