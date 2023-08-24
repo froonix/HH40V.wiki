@@ -53,7 +53,9 @@ update-rc.d -v firewall defaults
 ```
 
 ### Change root password
-[?]
+```bash
+passwd
+```
 
 ## Misc options
 ### Auto connect
