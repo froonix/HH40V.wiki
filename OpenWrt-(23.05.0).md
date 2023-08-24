@@ -5,7 +5,7 @@
 ## /etc/config/network
 ```ini
 config interface 'wwan'
-        option ifname 'usb0'
+        option device 'usb0'
         option proto 'static'
         option ipaddr '192.168.225.111'
         option netmask '255.255.255.0'
