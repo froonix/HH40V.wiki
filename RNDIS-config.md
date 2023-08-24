@@ -20,6 +20,28 @@ ConnMode|1
 
 (And reboot the device!)
 
+### IPv4/IPv6
+* 0 = IPv4 only
+* 2 = IPv6 only
+* 3 = Dual stack
+
+```bash
+echo "select * from jrd_profile_cfg where items = 'DefaultIpType';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+```
+```
+DefaultIpType|3
+```
+
+```bash
+echo "update jrd_profile_cfg set value = 1 where items = 'DefaultIpType';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+echo "select * from jrd_profile_cfg where items = 'DefaultIpType';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+```
+```
+DefaultIpType|1
+```
+
+(And reboot the device!)
+
 ## Profiles
 Profile files: `/jrd-resource/resource/profile/create/profileXX` where **XX** is `{02..16}`
 
