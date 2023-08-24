@@ -36,7 +36,7 @@ config zone
 ### Public SSH access
 The modem is still vulnerable, thanks to hard-coded SSH credentials!
 
-_DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._ (i.e. [disable IPv6](https://github.com/froonix/HH40V/wiki/RNDIS-config#ipv4ipv6))
+_DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._ (i.e. [disable](https://github.com/froonix/HH40V/wiki/RNDIS-config#ipv4ipv6) or block IPv6)
 
 https://full-disclosure.eu/reports/2020/FDEU-CVE-2020-1C7E-bite-alcatel-hh40v-vulnerable-router.html
 
