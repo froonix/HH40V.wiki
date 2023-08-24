@@ -19,7 +19,7 @@ Do not close the SSH connection before testing a new connection!
 ### Disable dnsmasq
 [?]
 
-### Block IPv6 access to modem
+### Block public IPv6 access
 ```bash
 vi /etc/init.d/firewall
 ```
