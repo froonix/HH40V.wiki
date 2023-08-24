@@ -41,7 +41,7 @@ _DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._
 https://full-disclosure.eu/reports/2020/FDEU-CVE-2020-1C7E-bite-alcatel-hh40v-vulnerable-router.html
 
 ### DNSmasq exploits
-The modem is still vulnerable, thanks to very old `dnsmasq` package!
+The modem is still vulnerable, thanks to outdated `dnsmasq` package!
 
 _DO NOT USE THE RESOLVER AT 192.168.225.1 WITHOUT TAKING SPECIAL PRECAUTIONS._
 
