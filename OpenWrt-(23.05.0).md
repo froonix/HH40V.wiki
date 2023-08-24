@@ -45,13 +45,13 @@ config rule
 ### Public SSH access
 The modem is still vulnerable, thanks to hard-coded SSH credentials!
 
-_DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._ (i.e. [disable](https://github.com/froonix/HH40V/wiki/RNDIS-config#ipv4ipv6) or [block](https://github.com/froonix/HH40V/wiki/RNDIS-config#block-public-ipv6-access) IPv6)
-
 https://full-disclosure.eu/reports/2020/FDEU-CVE-2020-1C7E-bite-alcatel-hh40v-vulnerable-router.html
+
+_DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._ (i.e. [disable](https://github.com/froonix/HH40V/wiki/RNDIS-config#ipv4ipv6) or [block](https://github.com/froonix/HH40V/wiki/RNDIS-config#block-public-ipv6-access) IPv6)
 
 ### DNSmasq exploits
 The modem is still vulnerable, thanks to outdated `dnsmasq` package!
 
-_DO NOT USE THE RESOLVER AT 192.168.225.1 WITHOUT TAKING SPECIAL PRECAUTIONS._
-
 https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=dnsmasq
+
+_DO NOT USE THE RESOLVER AT 192.168.225.1 WITHOUT TAKING SPECIAL PRECAUTIONS._
