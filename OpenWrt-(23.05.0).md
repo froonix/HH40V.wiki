@@ -10,7 +10,7 @@ config interface 'wwan'
         option ipaddr '192.168.225.111'
         option netmask '255.255.255.0'
         option gateway '192.168.225.1'
-        option dns '192.168.225.1'
+#       option dns '192.168.225.1'
 
 config interface 'wwan6'
         option device 'usb0'
@@ -19,6 +19,7 @@ config interface 'wwan6'
         option reqaddress 'try'
         option sourcefilter '0'
         option delegate '0'
+        option peerdns '0'
 ```
 
 ## /etc/config/firewall
