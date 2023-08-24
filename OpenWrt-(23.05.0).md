@@ -9,12 +9,12 @@ config interface 'wwan'
         option proto 'static'
         option ipaddr '192.168.225.111'
         option netmask '255.255.255.0'
-        option gateway '192.168.225.1'
-        option dns '192.168.225.1'
+#       option gateway '192.168.225.1'
+#       option dns '192.168.225.1'
 
-config interface 'wwan6'
-        option device 'usb0'
-        option proto 'dhcpv6'
+#config interface 'wwan6'
+#       option device 'usb0'
+#       option proto 'dhcpv6'
 ```
 
 ## /etc/config/firewall
@@ -31,3 +31,18 @@ config zone
         option masq             1
         option mtu_fix          1
 ```
+
+## LTE modem security
+### Public SSH access
+The modem is still vulnerable, thanks to hard-coded SSH credentials!
+
+_DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._
+
+https://full-disclosure.eu/reports/2020/FDEU-CVE-2020-1C7E-bite-alcatel-hh40v-vulnerable-router.html
+
+### DNSmasq exploits
+The modem is still vulnerable, thanks to very old `dnsmasq` package!
+
+_DO NOT USE THE RESOLVER AT 192.168.225.1 WITHOUT TAKING SPECIAL PRECAUTIONS._
+
+https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=dnsmasq
