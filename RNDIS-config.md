@@ -1,4 +1,5 @@
-Reference: [root@mdm9607](https://github.com/froonix/HH40V/wiki/RNDIS-device)
+* Reference: [root@mdm9607](https://github.com/froonix/HH40V/wiki/RNDIS-device)
+* Security: [Modem is insecure](https://github.com/froonix/HH40V/wiki/OpenWrt-(23.05.0)#lte-modem-security)
 
 ## Misc options
 ### Auto connect
