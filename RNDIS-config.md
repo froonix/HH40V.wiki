@@ -2,7 +2,7 @@
 * Security: [Modem is insecure](https://github.com/froonix/HH40V/wiki/OpenWrt-(23.05.0)#lte-modem-security)
 
 ## Device options
-## sshd: IPv4 only
+### sshd: IPv4 only
 Uncomment line in file `/etc/ssh/sshd_config`
 
 ```
@@ -13,13 +13,13 @@ And restart SSH daemon: `/etc/init.d/sshd restart`
 
 Do not close the SSH connection before testing a new connection!
 
-## telnetd: IPv4 only
+### telnetd: IPv4 only
 [?]
 
-## Disable dnsmasq
+### Disable dnsmasq
 [?]
 
-## Firewall: Block IPv6 access to modem
+### Firewall: Block IPv6 access to modem
 ```bash
 vi /etc/init.d/firewall
 ```
