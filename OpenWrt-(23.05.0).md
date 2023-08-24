@@ -42,8 +42,8 @@ config rule
 ```
 
 ## LTE modem security
-### Public SSH access
-The modem is still vulnerable, thanks to hard-coded SSH credentials!
+### Public SSH/Telnet access
+The modem is still vulnerable, thanks to hard-coded credentials!
 
 https://full-disclosure.eu/reports/2020/FDEU-CVE-2020-1C7E-bite-alcatel-hh40v-vulnerable-router.html
 
