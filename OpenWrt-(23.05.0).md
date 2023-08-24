@@ -64,14 +64,14 @@ config dhcp 'lan'
 
 ## LTE modem security
 ### Public SSH/Telnet access
-The modem is still vulnerable, thanks to hard-coded credentials!
+The built-in modem is still vulnerable, thanks to hard-coded credentials!
 
 https://full-disclosure.eu/reports/2020/FDEU-CVE-2020-1C7E-bite-alcatel-hh40v-vulnerable-router.html
 
 _DO NOT USE AN IPV6 ENABLED SIM CARD WITHOUT TAKING SPECIAL PRECAUTIONS._ (i.e. [disable](https://github.com/froonix/HH40V/wiki/RNDIS-config#ipv4ipv6) or [block](https://github.com/froonix/HH40V/wiki/RNDIS-config#block-public-ipv6-access) IPv6)
 
 ### DNSmasq exploits
-The modem is still vulnerable, thanks to outdated `dnsmasq` package!
+The built-in modem is still vulnerable, thanks to outdated `dnsmasq` package!
 
 https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=dnsmasq
 
