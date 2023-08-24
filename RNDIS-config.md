@@ -33,11 +33,11 @@ DefaultIpType|3
 ```
 
 ```bash
-echo "update jrd_profile_cfg set value = 1 where items = 'DefaultIpType';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
+echo "update jrd_profile_cfg set value = 0 where items = 'DefaultIpType';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
 echo "select * from jrd_profile_cfg where items = 'DefaultIpType';" | sqlite3 /jrd-resource/resource/sqlite3/user_info.db3
 ```
 ```
-DefaultIpType|1
+DefaultIpType|0
 ```
 
 (And reboot the device!)
