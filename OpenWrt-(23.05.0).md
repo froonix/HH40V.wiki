@@ -15,6 +15,8 @@ config interface 'wwan'
 #config interface 'wwan6'
 #       option device 'usb0'
 #       option proto 'dhcpv6'
+#       option reqaddress 'try'
+#       option reqprefix 'no'
 ```
 
 ## /etc/config/firewall
